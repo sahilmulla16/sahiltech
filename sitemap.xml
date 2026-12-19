@@ -1,12 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://sahilmulla.dev/</loc></url>
-<url><loc>https://sahilmulla.dev/projects.html</loc></url>
-<url><loc>https://sahilmulla.dev/blog.html</loc></url>
-<url><loc>https://sahilmulla.dev/upi-expense-tracker-android.html</loc></url>
-<url><loc>https://sahilmulla.dev/yolov8-diabetic-retinopathy.html</loc></url>
-<url><loc>https://sahilmulla.dev/rag-document-search.html</loc></url>
-<url><loc>https://sahilmulla.dev/scroll-animation-performance.html</loc></url>
-<url><loc>https://sahilmulla.dev/retinal-lesion-detection.html</loc></url>
-<url><loc>https://sahilmulla.dev/tapnrev.html</loc></url>
-<url><loc>https://sahilmulla.dev/now.html</loc></url>
+  <url>
+    <loc>https://sahiltech.app/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://sahiltech.app/about</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://sahiltech.app/services</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://sahiltech.app/services/ai-solutions</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://sahiltech.app/services/mobile-app-development</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://sahiltech.app/services/custom-software-development</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://sahiltech.app/projects.html</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://sahiltech.app/projects/zeno-finance</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://sahiltech.app/projects/general-ai-agent</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://sahiltech.app/projects/diabetic-retinopathy</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://sahiltech.app/retinal-lesion-detection.html</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://sahiltech.app/tapnrev.html</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://sahiltech.app/blog.html</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://sahiltech.app/upi-expense-tracker-android.html</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://sahiltech.app/yolov8-diabetic-retinopathy.html</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://sahiltech.app/rag-document-search.html</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://sahiltech.app/scroll-animation-performance.html</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://sahiltech.app/now.html</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://sahiltech.app/contact</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
 </urlset>

@@ -32,7 +32,12 @@
     photo.after(canvas,shade)
     const colour = new Image()
     colour.decoding = 'async'
-    colour.src = 'images/portrait-colour.webp'
+    let colourLoaded = false
+    function ensureColour() {
+      if (colourLoaded) return
+      colourLoaded = true
+      colour.src = 'images/portrait-colour-561w.webp'
+    }
 
     // Cache one irregular, angled brush tip with a dense core and dry bristles.
     const tip = document.createElement('canvas')
@@ -84,6 +89,7 @@
     colour.onload=schedule
     return {
       paint(u,v){
+        ensureColour()
         const x=u*canvas.width,y=v*canvas.height
         const now=performance.now()
         const from=previous||{x,y}
@@ -110,7 +116,11 @@
       }
     }
   }
-  const brush=portrait && createBrush(portrait)
+  let brush=null
+  function getBrush(){
+    if(!brush && portrait) brush=createBrush(portrait)
+    return brush
+  }
   let x=0, y=0, cx=0, cy=0, frame=0, last=0, timer
   let tracking=false, inspecting=false, touch=false
   function update() {
@@ -148,12 +158,12 @@
     x=e.clientX
     y=e.clientY
     let face=false
-    if(brush && portrait.complete && e.target===portrait){
+    if(portrait && portrait.complete && e.target===portrait){
       const r=portrait.getBoundingClientRect()
       const dx=((x-r.left)/r.width-.527)/.226
       const dy=((y-r.top)/r.height-.347)/.225
       face=dx*dx+dy*dy<1.25
-      if(face)brush.paint((x-r.left)/r.width,(y-r.top)/r.height)
+      if(face)getBrush()?.paint((x-r.left)/r.width,(y-r.top)/r.height)
     }
     if(touch && !face)return reset()
     if(!tracking || touch){cx=x;cy=y}

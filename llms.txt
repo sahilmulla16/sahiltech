@@ -1,0 +1,37 @@
+# SahilTech — Sahil Mulla
+
+> Official portfolio, services, project case studies, and engineering notes of Sahil Mulla — Software Developer, AI/ML Engineer, Mobile Application Developer, and AI Automation & Custom Software Developer. Official website: https://sahiltech.app
+
+This optional file summarizes public, canonical URLs for assistants that choose to read it. It is not a substitute for HTML crawlability or sitemap.xml.
+
+## Core Identity & Pages
+- [Home](https://sahiltech.app/): Overview of Sahil Mulla (SahilTech), selected work, services, products, and research.
+- [About](https://sahiltech.app/about): Background, engineering approach, verified profiles, and common questions.
+- [Services](https://sahiltech.app/services): Overview of websites, custom business software, mobile apps, and AI automation.
+- [All Projects](https://sahiltech.app/projects.html): Complete index of web, mobile, and AI engineering projects.
+- [Blog](https://sahiltech.app/blog.html): Engineering articles on Android, computer vision, RAG document search, and web performance.
+- [Now](https://sahiltech.app/now.html): Current work across Zeno Finance, Tapnrev, and multi-agent AI research.
+- [Contact](https://sahiltech.app/contact): Direct project inquiry options and email (sahilmulla9152@gmail.com).
+
+## Services
+- [AI Solutions & Workflow Automation](https://sahiltech.app/services/ai-solutions): Custom AI agents, RAG document search, and human-reviewed workflow automation.
+- [Mobile App Development](https://sahiltech.app/services/mobile-app-development): Android and React Native mobile applications focused on daily usability.
+- [Custom Software Development](https://sahiltech.app/services/custom-software-development): Custom internal tools, dashboards, websites, and e-commerce builds.
+
+## Flagship Project Case Studies
+- [Zeno Finance](https://sahiltech.app/projects/zeno-finance): Android UPI expense tracker by Sahil Mulla (https://zeno.sahiltech.app/) — distinct from unrelated products named Zeno Finance.
+- [General AI Agent](https://sahiltech.app/projects/general-ai-agent): Multi-agent RAG document search research using LangGraph and ChromaDB, published at SmartSSD 2026.
+- [Retinal Lesion Detection (Diabetic Retinopathy)](https://sahiltech.app/projects/diabetic-retinopathy): Academic YOLOv8 comparison on the IDRiD dataset (not clinically validated).
+- [Interactive YOLOv8 Comparison](https://sahiltech.app/retinal-lesion-detection.html): Original fundus photo vs. YOLOv8 Nano, Small, and Medium predictions.
+- [Tapnrev](https://sahiltech.app/tapnrev.html): NFC and dynamic QR concept product for physical counters.
+
+## Articles
+- [Why I built Zeno to track UPI payments on Android](https://sahiltech.app/upi-expense-tracker-android.html)
+- [What YOLOv8 missed in retinal images](https://sahiltech.app/yolov8-diabetic-retinopathy.html)
+- [Can an AI agent find the right return policy?](https://sahiltech.app/rag-document-search.html)
+- [How I plan scroll animations for a fashion store](https://sahiltech.app/scroll-animation-performance.html)
+
+## Verified External Profiles
+- GitHub: https://github.com/sahilmulla16
+- LinkedIn: https://www.linkedin.com/in/sahil-mulla-625364263/
+- Zeno Finance product site: https://zeno.sahiltech.app/

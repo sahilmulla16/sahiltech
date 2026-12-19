@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>General AI Agent — Multi-Agent RAG Case Study | Sahil Mulla</title>
+<meta name="description" content="Case study of the General AI Agent project by Sahil Mulla: multi-agent retrieval-augmented generation (RAG) using LangGraph and ChromaDB, published at SmartSSD 2026.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://sahiltech.app/projects/general-ai-agent">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SahilTech">
+<meta property="og:title" content="General AI Agent — Multi-Agent RAG Case Study | Sahil Mulla">
+<meta property="og:description" content="Case study of the General AI Agent project by Sahil Mulla: multi-agent retrieval-augmented generation (RAG) using LangGraph and ChromaDB, published at SmartSSD 2026.">
+<meta property="og:url" content="https://sahiltech.app/projects/general-ai-agent">
+<meta property="og:image" content="https://sahiltech.app/images/general-agent-900w.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="General AI Agent — Multi-Agent RAG Case Study | Sahil Mulla">
+<meta name="twitter:description" content="Case study of the General AI Agent project by Sahil Mulla: multi-agent retrieval-augmented generation (RAG) using LangGraph and ChromaDB, published at SmartSSD 2026.">
+<meta name="twitter:image" content="https://sahiltech.app/images/general-agent-900w.webp">
+<meta name="theme-color" content="#f6f5f2">
+<link rel="icon" href="/sm.svg" type="image/svg+xml">
+<link rel="preload" href="/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://sahiltech.app/#person","name":"Sahil Mulla","url":"https://sahiltech.app/","image":"https://sahiltech.app/images/sahil-800w.webp","email":"mailto:sahilmulla9152@gmail.com","jobTitle":["Software Developer","AI/ML Engineer","Mobile Application Developer","AI Automation and Custom Software Developer"],"worksFor":{"@id":"https://sahiltech.app/#brand"},"sameAs":["https://github.com/sahilmulla16","https://www.linkedin.com/in/sahil-mulla-625364263/","https://zeno.sahiltech.app/"]},{"@type":"Organization","@id":"https://sahiltech.app/#brand","name":"SahilTech","url":"https://sahiltech.app/","logo":"https://sahiltech.app/sm.svg","founder":{"@id":"https://sahiltech.app/#person"}},{"@type":"WebSite","@id":"https://sahiltech.app/#website","url":"https://sahiltech.app/","name":"SahilTech"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sahiltech.app/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://sahiltech.app/projects.html"},{"@type":"ListItem","position":3,"name":"General AI Agent","item":"https://sahiltech.app/projects/general-ai-agent"}]},{"@type":"CreativeWork","@id":"https://sahiltech.app/projects/general-ai-agent#work","name":"General AI Agent","url":"https://sahiltech.app/projects/general-ai-agent","image":"https://sahiltech.app/images/general-agent-900w.webp","author":{"@id":"https://sahiltech.app/#person"},"codeRepository":"https://github.com/sahilmulla16/DEV-Hackathon","description":"Multi-agent RAG document search research project coordinating query analysis, vector retrieval with ChromaDB, and source-grounded answers with LangGraph."}]}</script>
+<script defer src="/main.js"></script>
+<script defer src="/pointer.js"></script>
+</head>
+<body id="top" class="inner">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="bar ">
+<a class="logo" href="/" aria-label="Sahil Mulla home"><svg viewBox="0 0 67 33" fill="none" stroke="currentColor" stroke-width="5.7" aria-hidden="true"><path d="M28 4H12a6.25 6.25 0 0 0 0 12.5h8a6.25 6.25 0 0 1 0 12.5H2M33 32V4h1l14 19L62 4h1v28" stroke-linejoin="round"/></svg></a>
+<div class="tools"><a class="talk" href="/contact">Let’s talk <i aria-hidden="true"></i></a>
+<button class="menu-btn" aria-expanded="false" aria-controls="menu"><span>Menu</span><b aria-hidden="true"></b></button></div>
+<nav id="menu" aria-label="Main" hidden><a href="/#work">Work<i aria-hidden="true"></i></a><a href="/about">About<i aria-hidden="true"></i></a><a href="/services">Services<i aria-hidden="true"></i></a><a href="/#products">Products<i aria-hidden="true"></i></a><a href="/#research">Research<i aria-hidden="true"></i></a><a href="/blog.html">Blog<i aria-hidden="true"></i></a><a href="/now.html">Now<i aria-hidden="true"></i></a><a href="/contact">Contact<i aria-hidden="true"></i></a><a href="/projects.html">All projects <i aria-hidden="true"></i></a></nav>
+</header>
+<main id="main">
+<section class="page-hero inset">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/projects.html">Projects</a><span aria-hidden="true">/</span><span aria-current="page">General AI Agent</span></nav>
+<span class="overline">Project Case Study · Applied AI</span>
+<h1>General AI Agent</h1>
+<p class="lead">A multi-agent document search and RAG system designed to trace every answer back to the exact source passage.</p>
+<div class="answer-box">
+<strong>What is the General AI Agent project?</strong>
+<p>General AI Agent is an applied AI research project built by Sahil Mulla that coordinates specialized agents to answer questions across collections of documents using retrieval-augmented generation (RAG). Built with LangGraph for orchestration and ChromaDB for vector lookup, it retrieves original passages before synthesizing an answer so teams can inspect the evidence. The research was published at SmartSSD 2026.</p>
+</div>
+<dl class="case-meta">
+<div><dt>Role</dt><dd>Architecture, engineering &amp; research</dd></div>
+<div><dt>Stack</dt><dd>LangGraph · ChromaDB · RAG</dd></div>
+<div><dt>Source code</dt><dd><a href="https://github.com/sahilmulla16/DEV-Hackathon">GitHub repository</a></dd></div>
+<div><dt>Publication</dt><dd><a href="https://docs.google.com/document/d/12NF2QdIQ8arRhDX1HMTNnRjr4H0TDo0U/edit?usp=sharing">SmartSSD 2026 paper</a></dd></div>
+</dl>
+</section>
+<section class="page-section inset">
+<figure class="case-figure"><picture><source type="image/avif" srcset="/images/general-agent-480w.avif 480w, /images/general-agent-900w.avif 900w" sizes="(max-width:760px) 92vw, 900px"><source type="image/webp" srcset="/images/general-agent-480w.webp 480w, /images/general-agent-900w.webp 900w" sizes="(max-width:760px) 92vw, 900px"><img src="/images/general-agent-900w.webp" width="1536" height="1024" alt="Illustration of a robotic hand selecting an orange document from a glass archive" loading="eager" fetchpriority="high"></picture><figcaption>General AI Agent keeps source passages visible so human reviewers can verify every answer.</figcaption></figure>
+<div class="prose">
+<h2>1. The real-world problem</h2>
+<p>Support and operations teams frequently need to answer nuanced policy questions — such as whether a specific item can be returned after 30 days. The right answer can depend on product category, region, and effective date. A standard LLM that writes a confident summary without showing its source risks giving a costly wrong answer.</p>
+<h2>2. Proposed solution &amp; my contribution</h2>
+<p>I designed and implemented a multi-agent RAG workflow that separates missing-detail detection, document retrieval, and source verification instead of collapsing everything into one prompt. My work covered the workflow design, retrieval pipeline, source attribution model, and the accompanying SmartSSD 2026 write-up.</p>
+<h2>3. Architecture &amp; technologies</h2>
+<ul>
+<li><strong>Orchestration (LangGraph):</strong> Coordinates specialized steps — identifying ambiguity, issuing retrieval queries, and passing retrieved context to verification.</li>
+<li><strong>Vector storage (ChromaDB):</strong> Stores embedded document chunks alongside structural metadata so related policy sections can be looked up quickly.</li>
+<li><strong>Context preservation:</strong> Keeps headings, dates, and exception notes tied to the paragraphs they modify so split chunks don’t tell half the story.</li>
+</ul>
+<h2>4. Implementation challenges</h2>
+<p>Document chunking is often where accuracy quietly breaks. If an “Exceptions” block is separated from the main policy rule, vector similarity may retrieve only the rule and miss the override. Ambiguous user questions pose a second challenge: searching every document at once rarely resolves a missing product name — asking a clarifying question is safer.</p>
+<h2>5. Evaluation methodology</h2>
+<p>I evaluate retrieval and generation separately: first check whether the exact needed paragraph appears in the retrieved set for a curated list of questions; second, pass that paragraph directly to the model to check how faithfully it uses the evidence. Test sets should also include questions the documents cannot answer so abstention behavior is verified.</p>
+<h2>6. Limitations &amp; demonstrated scope</h2>
+<p>This is a research and prototype architecture rather than an autonomous, unsupervised enterprise platform. For customer-facing deployments, the recommended pattern is keeping a human review step before replies are sent, maintaining clean source documents, and validating against domain-specific evaluation sets.</p>
+</div>
+<div class="hub-links"><a class="pill" style="background:var(--ink);color:#fff" href="https://github.com/sahilmulla16/DEV-Hackathon">View on GitHub <i aria-hidden="true"></i></a><a class="line" href="https://docs.google.com/document/d/12NF2QdIQ8arRhDX1HMTNnRjr4H0TDo0U/edit?usp=sharing">Read SmartSSD 2026 paper <i aria-hidden="true"></i></a><a class="line" href="/rag-document-search.html">Read the return policy article <i aria-hidden="true"></i></a></div>
+<div class="author-card">
+<picture><source type="image/avif" srcset="/images/sahil-480w.avif"><img src="/images/sahil-480w.webp" width="64" height="64" alt="Sahil Mulla" loading="lazy" decoding="async"></picture>
+<div><strong>Sahil Mulla</strong> · SahilTech<p>Software Developer, AI/ML Engineer, and Mobile Application Developer building practical web, mobile, and applied AI systems. <a href="/about">About Sahil</a> · <a href="https://github.com/sahilmulla16">GitHub</a> · <a href="https://www.linkedin.com/in/sahil-mulla-625364263/">LinkedIn</a></p></div>
+</div>
+</section>
+</main>
+<footer id="contact" class="sunset" data-dark>
+<div class="foot-links">
+<div class="quick-links"><a href="/">Home</a><a href="/about">About</a><a href="/projects.html">Projects</a><a href="/services">Services</a><button id="enquire" aria-haspopup="dialog">Contact me</button>
+<div class="footer-subnav"><a href="/services/ai-solutions">AI Solutions</a><a href="/services/mobile-app-development">Mobile Apps</a><a href="/services/custom-software-development">Custom Software</a><a href="/blog.html">Blog</a><a href="/contact">Contact page</a></div></div>
+<div class="reach"><div class="social"><a href="https://github.com/sahilmulla16" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2.13c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.74-1.55-2.57-.29-5.28-1.28-5.28-5.71 0-1.26.45-2.3 1.2-3.11-.12-.3-.52-1.47.11-3.07 0 0 .98-.31 3.18 1.19a11 11 0 0 1 5.8 0c2.2-1.5 3.18-1.19 3.18-1.19.63 1.6.23 2.77.11 3.07.75.81 1.2 1.85 1.2 3.11 0 4.44-2.71 5.41-5.3 5.7.42.36.79 1.06.79 2.15v3.15c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .7Z"/></svg></a>
+<a href="https://www.linkedin.com/in/sahil-mulla-625364263/" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2Zm1.6 8h3v10.4h-3ZM6.1 4a1.83 1.83 0 1 0 .01 3.66A1.83 1.83 0 0 0 6.1 4ZM10 9h3v1.45C14.8 7.5 20 8 20 13v6.4h-3.2v-5.7c0-3.1-3.6-3.1-3.6.1v5.6H10Z"/></svg></a><a href="mailto:sahilmulla9152@gmail.com" aria-label="Email Sahil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="1.6" y="4.1" width="20.8" height="15.8" rx="3"/><path d="m3 6 9 7 9-7"/></svg></a><a href="#top" class="back" aria-label="Back to top"><i aria-hidden="true"></i></a></div>
+<a class="email" href="mailto:sahilmulla9152@gmail.com">sahilmulla9152@gmail.com</a><span>SahilTech · Full Stack Developer &amp; AI Engineer</span><small>© 2026 Sahil Mulla</small></div></div>
+<div class="signature" aria-hidden="true" data-rise><span>Sahil Mulla</span></div>
+</footer>
+<dialog aria-labelledby="form-title"><button class="close circle" aria-label="Close">×</button>
+<h2 id="form-title">Start a project</h2>
+<form><label>Your email<input type="email" name="email" required autocomplete="email"></label>
+<label>What are you building?<textarea rows="4" name="message" required maxlength="1200"></textarea></label>
+<button class="pill">Open email draft <i aria-hidden="true"></i></button></form><a href="mailto:sahilmulla9152@gmail.com">sahilmulla9152@gmail.com</a></dialog>
+</body>
+</html>

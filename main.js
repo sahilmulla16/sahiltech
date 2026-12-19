@@ -25,14 +25,25 @@ document.addEventListener('focusin',e=>{
   if(!bar.contains(e.target))setMenu(false)
 })
 const dialog=$('dialog')
-$('#enquire').onclick=()=>dialog.showModal()
-$('.close').onclick=()=>dialog.close()
-$('form').onsubmit=e=>{
-  e.preventDefault()
-  const {email,message}=e.target.elements
-  location.href='mailto:sahilmulla9152@gmail.com?subject=Project%20enquiry&body='+encodeURIComponent(message.value+'\n\nReply to '+email.value)
+if(dialog){
+  $('#enquire').onclick=()=>dialog.showModal()
+  $('.close').onclick=()=>dialog.close()
+  $('form',dialog).onsubmit=e=>{
+    e.preventDefault()
+    const {email,message}=e.target.elements
+    location.href='mailto:sahilmulla9152@gmail.com?subject=Project%20enquiry&body='+encodeURIComponent(message.value+'\n\nReply to '+email.value)
+  }
 }
 const signature=$('.signature span')
+const contactForm=$('.contact-form')
+if(contactForm){
+  contactForm.onsubmit=e=>{
+    e.preventDefault()
+    const {name,email,message}=e.target.elements
+    const body=[name?.value?'From: '+name.value:'',message.value,'Reply to: '+email.value].filter(Boolean).join('\n\n')
+    location.href='mailto:sahilmulla9152@gmail.com?subject='+encodeURIComponent('Project enquiry — sahiltech.app')+'&body='+encodeURIComponent(body)
+  }
+}
 const sunset=$('.sunset')
 sunset.onpointermove=e=>{
   if(reduced.matches||e.pointerType!=='mouse')return
@@ -40,8 +51,17 @@ sunset.onpointermove=e=>{
   sunset.style.setProperty('--sun',((x-.5)*25)+'%')
 }
 sunset.onpointerleave=()=>sunset.style.removeProperty('--sun')
-function fitType(){
+let signatureFitted=false
+function fitType(force=false){
+  if(!signature)return
+  if(!force&&signatureFitted)return
+  signatureFitted=true
   signature.style.transform='scaleX('+signature.parentNode.clientWidth/(signature.offsetWidth*.998)+')'
+}
+if(signature){
+  new IntersectionObserver(([entry],obs)=>{
+    if(entry.isIntersecting){fitType(true);obs.disconnect()}
+  },{rootMargin:'300px'}).observe(signature.parentNode)
 }
 
 // A short, interruptible glide for navigation. Wheel and touch keep native scrolling.
@@ -233,6 +253,8 @@ if(video){
     sound.setAttribute('aria-label',video.muted?'Unmute video':'Mute video')
   }
   const portrait=matchMedia('(max-aspect-ratio:4/5)')
+  const conn=navigator.connection||navigator.mozConnection||navigator.webkitConnection
+  const saveData=()=>!!(conn&&(conn.saveData||/^(slow-)?2g$/.test(conn.effectiveType||'')))
   let loading,objectURL,version=0
   // Stream on range-capable hosts. A local buffer keeps reverse seeking
   // available even on simple file servers that only return whole files.
@@ -336,7 +358,7 @@ if(video){
       positionCopy(progress)
       return
     }
-    if(progress>0 && progress<1 && film.getBoundingClientRect().bottom>0)loadFilm()
+    if(progress>0.005 && progress<1 && film.getBoundingClientRect().bottom>0)loadFilm()
     manual=false
     if(!video.paused)video.pause()
     target=progress*(duration()-.025)
@@ -344,8 +366,16 @@ if(video){
     seek()
     positionCopy(progress)
   }
+  // Wait for real user intent (scroll, tap, wheel, play) before downloading
+  // the full-quality hero video so initial load stays tiny and fast.
+  const triggerVideoOnIntent=()=>{
+    if(reduced.matches||saveData()||loading)return
+    if(film.getBoundingClientRect().bottom>0)loadFilm()
+  }
+  for(const ev of ['scroll','pointerdown','touchstart','wheel']){
+    addEventListener(ev,triggerVideoOnIntent,{once:true,passive:true})
+  }
   new IntersectionObserver(([entry])=>{
-    if(entry.isIntersecting&&!reduced.matches)loadFilm()
     if(!entry.isIntersecting&&!video.paused){target=video.currentTime;video.pause()}
   }).observe(film)
 }
@@ -405,8 +435,8 @@ const landings=[
   [[70,1],[72,.80],[75,.52],[78,.237],[81,.15],[84,.058],[87,.014],[91,0]]
 ]
 let geometry,sequence=-1
-function measure(){
-  fitType()
+function measure(forceType=false){
+  if(forceType)fitType(true)
   if(!stage)return
   sequence=-1
   const w=stage.clientWidth,h=stage.clientHeight
@@ -535,38 +565,44 @@ function draw(now){
   const amount=1-Math.exp(-dt/62)
   previous=now
   const line=bar.offsetHeight*.72
-  bar.classList.toggle('light',darkAreas.some(el=>{
+  const isLight=darkAreas.some(el=>{
     const bounds=el.getBoundingClientRect()
     return bounds.top<=line&&bounds.bottom>line
-  }))
+  })
   const overContent=film?stage.getBoundingClientRect().bottom<line:scrollY>35
-  bar.classList.toggle('frost',overContent)
   const meter=$('.reading-progress')
-  if(meter){
-    const story=$('.story').getBoundingClientRect()
-    meter.style.transform='scaleX('+clamp((innerHeight-story.top)/story.height)+')'
+  const storyRect=meter?$('.story').getBoundingClientRect():null
+  bar.classList.toggle('light',isLight)
+  bar.classList.toggle('frost',overContent)
+  if(meter&&storyRect){
+    meter.style.transform='scaleX('+clamp((innerHeight-storyRect.top)/storyRect.height)+')'
   }
   if(eyeIntro)analyseEye()
   if(!film)return
+  const rect=heading.getBoundingClientRect()
+  const filmProgress=progress(track,film)
+  const location=progress(showcase,stage)
   updateChapters()
   if(reduced.matches){
-    followFilm(progress(track,film))
+    followFilm(filmProgress)
     return
   }
-  filmPos=follow(filmPos,progress(track,film),amount)
+  filmPos=follow(filmPos,filmProgress,amount)
   // Filter the incoming scroll velocity as well as position. Direct links
   // and restored scroll positions initialise at their correct pose.
-  const location=progress(showcase,stage)
   const blend=1-Math.exp(-dt/(geometry.portrait?44:59))
   workTarget=follow(workTarget,location,blend)
   workPos=follow(workPos,workTarget,blend)
   followFilm(filmPos)
   projects(workPos)
-  const rect=heading.getBoundingClientRect()
   const ratio=clamp((innerHeight*.77-rect.top)/(innerHeight*.37+rect.height*.62))
   words.forEach((word,i)=>{
-    const c=Math.round(185-162*clamp((ratio*(words.length+2)-i)/3))
-    word.style.color='rgb('+c+' '+c+' '+(c-2)+')'
+    const c=Math.round(112-89*clamp((ratio*(words.length+2)-i)/3))
+    const key=String(c)
+    if(word.dataset.c!==key){
+      word.dataset.c=key
+      word.style.color='rgb('+c+' '+c+' '+(c-2)+')'
+    }
   })
 }
 const reveal=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
@@ -575,11 +611,17 @@ const reveal=new IntersectionObserver(entries=>entries.forEach(({target,isInters
     reveal.unobserve(target)
   }
 }),{rootMargin:'0px 0px -5% 0px'})
-list('[data-rise], .cases, .feature-copy, .desk-link, .proposal, .foot-links').forEach(el=>{
-  if(reduced.matches||el.getBoundingClientRect().top<innerHeight)return
-  el.classList.add('waiting')
-  reveal.observe(el)
-})
+if(!reduced.matches){
+  const candidates=list('[data-rise], .cases, .feature-copy, .desk-link, .proposal, .foot-links')
+  const vh=innerHeight
+  const tops=candidates.map(el=>el.getBoundingClientRect().top)
+  candidates.forEach((el,i)=>{
+    if(tops[i]>=vh){
+      el.classList.add('waiting')
+      reveal.observe(el)
+    }
+  })
+}
 reduced.onchange=()=>{
   root.classList.toggle('motion',!reduced.matches)
   filmPos=workPos=workTarget=null
@@ -593,10 +635,13 @@ reduced.onchange=()=>{
   schedule()
 }
 addEventListener('scroll',schedule,{passive:true})
-addEventListener('resize',()=>{measure();schedule()})
+addEventListener('resize',()=>{measure(true);schedule()})
 document.fonts.ready.then(()=>{measure();schedule()})
-measure()
-schedule()
+if(scrollY>0)requestAnimationFrame(()=>{measure();schedule()})
+else{
+  addEventListener('scroll',()=>{if(!geometry)measure();schedule()},{once:true,passive:true})
+  requestAnimationFrame(()=>measure())
+}
 
 // Product previews use captures from the live Zeno site.
 const products=list('.product-switch button')
@@ -622,7 +667,8 @@ previews.forEach((button,index)=>button.onclick=async()=>{
   const id=++previewID
   const direction=index>previews.findIndex(b=>b.getAttribute('aria-pressed')==='true')?1:-1
   const img=new Image()
-  img.src='images/'+button.dataset.screen+'.webp'
+  const small=innerWidth<520&&devicePixelRatio<=2
+  img.src='/images/'+button.dataset.screen+(small?'-320w':'')+'.webp'
   img.alt='Zeno '+button.textContent
   try{await img.decode()}catch{return}
   if(previewID!==id)return

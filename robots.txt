@@ -1,3 +1,37 @@
+# SahilTech — https://sahiltech.app/
+# Wildcard allows conventional search engines and AI search discovery bots.
 User-agent: *
 Allow: /
-Sitemap: https://sahilmulla.dev/sitemap.xml
+
+# AI search indexing & user-directed retrieval (allowed for discoverability)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# Model-training controls are kept separate from search indexing.
+# Public portfolio content is currently allowed; change Allow to Disallow
+# below if you want to opt out of foundation model training.
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://sahiltech.app/sitemap.xml
