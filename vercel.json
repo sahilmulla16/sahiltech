@@ -27,6 +27,11 @@
       "source": "/contact.html",
       "destination": "/contact",
       "permanent": true
+    },
+    {
+      "source": "/projects/diabetic-retinopathy",
+      "destination": "/retinal-lesion-detection.html",
+      "permanent": true
     }
   ],
   "headers": [

@@ -21,8 +21,7 @@ This optional file summarizes public, canonical URLs for assistants that choose 
 ## Flagship Project Case Studies
 - [Zeno Finance](https://sahiltech.app/projects/zeno-finance): Android UPI expense tracker by Sahil Mulla (https://zeno.sahiltech.app/) — distinct from unrelated products named Zeno Finance.
 - [General AI Agent](https://sahiltech.app/projects/general-ai-agent): Multi-agent RAG document search research using LangGraph and ChromaDB, published at SmartSSD 2026.
-- [Retinal Lesion Detection (Diabetic Retinopathy)](https://sahiltech.app/projects/diabetic-retinopathy): Academic YOLOv8 comparison on the IDRiD dataset (not clinically validated).
-- [Interactive YOLOv8 Comparison](https://sahiltech.app/retinal-lesion-detection.html): Original fundus photo vs. YOLOv8 Nano, Small, and Medium predictions.
+- [Retinal Lesion Detection (Interactive YOLOv8 Comparison)](https://sahiltech.app/retinal-lesion-detection.html): Academic YOLOv8 comparison on the IDRiD dataset (original fundus photo vs. Nano, Small, and Medium predictions; not clinically validated).
 - [Tapnrev](https://sahiltech.app/tapnrev.html): NFC and dynamic QR concept product for physical counters.
 
 ## Articles
