@@ -9,20 +9,28 @@ const bar=$('.bar'), menu=$('#menu'), menuButton=$('.menu-btn')
 const darkAreas=list('[data-dark]')
 root.classList.toggle('motion',!reduced.matches)
 
+const desktopNav=matchMedia('(min-width:821px)')
 function setMenu(open){
+  if(desktopNav.matches){
+    menu.hidden=false
+    menuButton.setAttribute('aria-expanded','false')
+    return
+  }
   menu.hidden=!open
   menuButton.setAttribute('aria-expanded',open)
   $('span',menuButton).textContent=open?'Close':'Menu'
 }
+setMenu(false)
+desktopNav.addEventListener('change',()=>setMenu(false))
 menuButton.onclick=()=>setMenu(menu.hidden)
 document.addEventListener('click',e=>{
-  if(!menu.hidden&&!menuButton.contains(e.target))setMenu(false)
+  if(!desktopNav.matches&&!menu.hidden&&!menuButton.contains(e.target)&&!menu.contains(e.target))setMenu(false)
 })
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&!menu.hidden){setMenu(false);menuButton.focus()}
+  if(!desktopNav.matches&&e.key==='Escape'&&!menu.hidden){setMenu(false);menuButton.focus()}
 })
 document.addEventListener('focusin',e=>{
-  if(!bar.contains(e.target))setMenu(false)
+  if(!desktopNav.matches&&!bar.contains(e.target))setMenu(false)
 })
 const dialog=$('dialog')
 if(dialog){
