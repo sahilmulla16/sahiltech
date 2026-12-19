@@ -303,9 +303,11 @@ if(video){
   const duration=()=>video.duration||10
   function controls(t){
     if(manual)positionCopy(clamp(t/duration()))
-    slider.value=t
-    slider.style.setProperty('--elapsed',clamp(t/duration())*100+'%')
-    time.textContent='00:'+String(Math.floor(t)).padStart(2,'0')
+    if(slider){
+      slider.value=t
+      slider.style.setProperty('--elapsed',clamp(t/duration())*100+'%')
+    }
+    if(time)time.textContent='00:'+String(Math.floor(t)).padStart(2,'0')
   }
   // Coalesce seeks while a frame is decoding, including reverse scroll.
   function seek(){
@@ -339,7 +341,7 @@ if(video){
     video.classList.add('ready')
     seek()
   }
-  video.onerror=()=>{slider.parentElement.hidden=true;video.classList.remove('ready')}
+  video.onerror=()=>{play.parentElement.hidden=true;video.classList.remove('ready')}
 
   video.onended=()=>{target=duration();controls(target)}
   play.onclick=async()=>{
@@ -349,7 +351,7 @@ if(video){
     if(video.currentTime>=duration()-.06)video.currentTime=0
     try{await video.play()}catch{playState()}
   }
-  slider.oninput=()=>{
+  if(slider)slider.oninput=()=>{
     loadFilm()
     manual=true
     video.pause()

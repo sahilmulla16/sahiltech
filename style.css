@@ -95,6 +95,7 @@ nav#menu i{display:none}
 .film-bottom{animation:lift .48s var(--ease) .1s backwards}
 @keyframes lift{from{opacity:0;transform:translateY(15px)}}
 .explore,.player{display:flex;align-items:center;gap:14px}
+.player{margin-right:-.6vw;gap:10px}
 .explore i{rotate:135deg;font-size:18px}
 .film .circle{backdrop-filter:blur(12px);background:#ffffff12}
 .explore:hover .circle,.film .play:hover,.circle:hover{color:var(--ink);background:var(--paper)}
