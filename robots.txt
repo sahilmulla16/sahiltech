@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sahilmulla.dev/sitemap.xml
